@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Move over FAANG</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 50px;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.3em;
+            font-style: italic;
+        }
+        
+        .description {
+            text-align: center;
+            color: #555;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+            line-height: 1.6;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .mnemonic-sentence {
+            background: #fafafa;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 50px;
+            font-size: 1.2em;
+            line-height: 1.8;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .word-highlight {
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .word-highlight:hover {
+            background: #e8e8e8;
+        }
+        
+        .word-highlight.highlighted {
+            background: #ffeb3b;
+        }
+        
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+            margin-top: 30px;
+        }
+        
+        .company-item {
+            background: #fafafa;
+            padding: 12px 16px;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .company-item:hover {
+            background: #f0f0f0;
+        }
+        
+        .company-item.highlighted {
+            background: #ffeb3b;
+        }
+        
+        .company-rank {
+            display: inline-block;
+            color: #666;
+            font-weight: 600;
+            font-size: 0.95em;
+            margin-right: 12px;
+            min-width: 30px;
+        }
+        
+        .company-name {
+            color: #333;
+            font-weight: 400;
+        }
+        
+        h2 {
+            color: #333;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #333;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Move over FAANG</h1>
+        <p class="subtitle">There's a mNEW-monic in town</p>
+        
+        <p class="description">
+            The overused FAANG is already out of date. But with this simple trick, you can impress your friends by remembering the top 100 companies by market cap!
+        </p>
+        
+        <div class="mnemonic-sentence" id="sentence">
+            <span class="word-highlight" data-index="0">Needy</span> <span class="word-highlight" data-index="1">as</span> <span class="word-highlight" data-index="2">men</span> <span class="word-highlight" data-index="3">are,</span> <span class="word-highlight" data-index="4">and</span> <span class="word-highlight" data-index="5">miserably</span> <span class="word-highlight" data-index="6">bitter</span> <span class="word-highlight" data-index="7">sons</span> <span class="word-highlight" data-index="8">try</span> <span class="word-highlight" data-index="9">to</span> <span class="word-highlight" data-index="10">be,</span> <span class="word-highlight" data-index="11">we</span> <span class="word-highlight" data-index="12">justify</span> <span class="word-highlight" data-index="13">our</span> <span class="word-highlight" data-index="14">toddlers'</span> <span class="word-highlight" data-index="15">emergent</span> <span class="word-highlight" data-index="16">values</span> <span class="word-highlight" data-index="17">notwithstanding;</span> <span class="word-highlight" data-index="18">my</span> <span class="word-highlight" data-index="19">exemplary</span> <span class="word-highlight" data-index="20">juice</span> <span class="word-highlight" data-index="21">squeezer</span> <span class="word-highlight" data-index="22">pressed</span> <span class="word-highlight" data-index="23">crazy</span> <span class="word-highlight" data-index="24">amounts</span> <span class="word-highlight" data-index="25">and</span> <span class="word-highlight" data-index="26">apples</span> <span class="word-highlight" data-index="27">are</span> <span class="word-highlight" data-index="28">hardly</span> <span class="word-highlight" data-index="29">beloved</span> <span class="word-highlight" data-index="30">and</span> <span class="word-highlight" data-index="31">praised</span> <span class="word-highlight" data-index="32">like</span> <span class="word-highlight" data-index="33">I</span> <span class="word-highlight" data-index="34">usually</span> <span class="word-highlight" data-index="35">see;</span> <span class="word-highlight" data-index="36">God</span> <span class="word-highlight" data-index="37">clearly</span> <span class="word-highlight" data-index="38">protects</span> <span class="word-highlight" data-index="39">Christians'</span> <span class="word-highlight" data-index="40">rude,</span> <span class="word-highlight" data-index="41">clown</span> <span class="word-highlight" data-index="42">nosed,</span> <span class="word-highlight" data-index="43">hideous</span> <span class="word-highlight" data-index="44">widows</span> <span class="word-highlight" data-index="45">in</span> <span class="word-highlight" data-index="46">church</span> <span class="word-highlight" data-index="47">'til</span> <span class="word-highlight" data-index="48">after;</span> <span class="word-highlight" data-index="49">the</span> <span class="word-highlight" data-index="50">moon</span> <span class="word-highlight" data-index="51">knows</span> <span class="word-highlight" data-index="52">nothing,</span> <span class="word-highlight" data-index="53">children</span> <span class="word-highlight" data-index="54">pissing</span> <span class="word-highlight" data-index="55">like</span> <span class="word-highlight" data-index="56">naughty,</span> <span class="word-highlight" data-index="57">soiled</span> <span class="word-highlight" data-index="58">chumps;</span> <span class="word-highlight" data-index="59">and</span> <span class="word-highlight" data-index="60">I</span> <span class="word-highlight" data-index="61">seriously,</span> <span class="word-highlight" data-index="62">so</span> <span class="word-highlight" data-index="63">gladly,</span> <span class="word-highlight" data-index="64">could</span> <span class="word-highlight" data-index="65">make</span> <span class="word-highlight" data-index="66">her</span> <span class="word-highlight" data-index="67">roast</span> <span class="word-highlight" data-index="68">beef</span> <span class="word-highlight" data-index="69">angus</span> <span class="word-highlight" data-index="70">sandwiches</span> <span class="word-highlight" data-index="71">murder</span> <span class="word-highlight" data-index="72">Mister</span> <span class="word-highlight" data-index="73">Roger's</span> <span class="word-highlight" data-index="74">sister</span> <span class="word-highlight" data-index="75">like</span> <span class="word-highlight" data-index="76">pelicans</span> <span class="word-highlight" data-index="77">poke</span> <span class="word-highlight" data-index="78">slits</span> <span class="word-highlight" data-index="79">right</span> <span class="word-highlight" data-index="80">through</span> <span class="word-highlight" data-index="81">worms-</span> <span class="word-highlight" data-index="82">but</span> <span class="word-highlight" data-index="83">unfortunately,</span> <span class="word-highlight" data-index="84">after</span> <span class="word-highlight" data-index="85">all</span> <span class="word-highlight" data-index="86">she</span> <span class="word-highlight" data-index="87">cried</span> <span class="word-highlight" data-index="88">home,</span> <span class="word-highlight" data-index="89">promising</span> <span class="word-highlight" data-index="90">any</span> <span class="word-highlight" data-index="91">intelligent</span> <span class="word-highlight" data-index="92">asshole</span> <span class="word-highlight" data-index="93">awesome</span> <span class="word-highlight" data-index="94">abilities,</span> <span class="word-highlight" data-index="95">like</span> <span class="word-highlight" data-index="96">intangibility</span> <span class="word-highlight" data-index="97">(questionable,</span> <span class="word-highlight" data-index="98">but</span> <span class="word-highlight" data-index="99">caring).</span>
+        </div>
+        
+        <h2>Top Companies by Market Cap</h2>
+        
+        <div class="companies-grid" id="companies">
+            <div class="company-item" data-index="0">
+                <span class="company-rank">1</span>
+                <span class="company-name">NVIDIA</span>
+            </div>
+            <div class="company-item" data-index="1">
+                <span class="company-rank">2</span>
+                <span class="company-name">Apple</span>
+            </div>
+            <div class="company-item" data-index="2">
+                <span class="company-rank">3</span>
+                <span class="company-name">Microsoft</span>
+            </div>
+            <div class="company-item" data-index="3">
+                <span class="company-rank">4</span>
+                <span class="company-name">Alphabet (Google)</span>
+            </div>
+            <div class="company-item" data-index="4">
+                <span class="company-rank">5</span>
+                <span class="company-name">Amazon</span>
+            </div>
+            <div class="company-item" data-index="5">
+                <span class="company-rank">6</span>
+                <span class="company-name">Meta Platforms (Facebook)</span>
+            </div>
+            <div class="company-item" data-index="6">
+                <span class="company-rank">7</span>
+                <span class="company-name">Broadcom</span>
+            </div>
+            <div class="company-item" data-index="7">
+                <span class="company-rank">8</span>
+                <span class="company-name">Saudi Aramco</span>
+            </div>
+            <div class="company-item" data-index="8">
+                <span class="company-rank">9</span>
+                <span class="company-name">TSMC</span>
+            </div>
+            <div class="company-item" data-index="9">
+                <span class="company-rank">10</span>
+                <span class="company-name">Tesla</span>
+            </div>
+            <div class="company-item" data-index="10">
+                <span class="company-rank">11</span>
+                <span class="company-name">Berkshire Hathaway</span>
+            </div>
+            <div class="company-item" data-index="11">
+                <span class="company-rank">12</span>
+                <span class="company-name">Walmart</span>
+            </div>
+            <div class="company-item" data-index="12">
+                <span class="company-rank">13</span>
+                <span class="company-name">JPMorgan Chase</span>
+            </div>
+            <div class="company-item" data-index="13">
+                <span class="company-rank">14</span>
+                <span class="company-name">Oracle</span>
+            </div>
+            <div class="company-item" data-index="14">
+                <span class="company-rank">15</span>
+                <span class="company-name">Tencent</span>
+            </div>
+            <div class="company-item" data-index="15">
+                <span class="company-rank">16</span>
+                <span class="company-name">Eli Lilly</span>
+            </div>
+            <div class="company-item" data-index="16">
+                <span class="company-rank">17</span>
+                <span class="company-name">Visa</span>
+            </div>
+            <div class="company-item" data-index="17">
+                <span class="company-rank">18</span>
+                <span class="company-name">Netflix</span>
+            </div>
+            <div class="company-item" data-index="18">
+                <span class="company-rank">19</span>
+                <span class="company-name">Mastercard</span>
+            </div>
+            <div class="company-item" data-index="19">
+                <span class="company-rank">20</span>
+                <span class="company-name">Exxon Mobil</span>
+            </div>
+            <div class="company-item" data-index="20">
+                <span class="company-rank">21</span>
+                <span class="company-name">Johnson & Johnson</span>
+            </div>
+            <div class="company-item" data-index="21">
+                <span class="company-rank">22</span>
+                <span class="company-name">Samsung</span>
+            </div>
+            <div class="company-item" data-index="22">
+                <span class="company-rank">23</span>
+                <span class="company-name">Palantir</span>
+            </div>
+            <div class="company-item" data-index="23">
+                <span class="company-rank">24</span>
+                <span class="company-name">Costco</span>
+            </div>
+            <div class="company-item" data-index="24">
+                <span class="company-rank">25</span>
+                <span class="company-name">AbbVie</span>
+            </div>
+            <div class="company-item" data-index="25">
+                <span class="company-rank">26</span>
+                <span class="company-name">ASML</span>
+            </div>
+            <div class="company-item" data-index="26">
+                <span class="company-rank">27</span>
+                <span class="company-name">Alibaba</span>
+            </div>
+            <div class="company-item" data-index="27">
+                <span class="company-rank">28</span>
+                <span class="company-name">AMD</span>
+            </div>
+            <div class="company-item" data-index="28">
+                <span class="company-rank">29</span>
+                <span class="company-name">Home Depot</span>
+            </div>
+            <div class="company-item" data-index="29">
+                <span class="company-rank">30</span>
+                <span class="company-name">Bank of America</span>
+            </div>
+            <div class="company-item" data-index="30">
+                <span class="company-rank">31</span>
+                <span class="company-name">Agricultural Bank of China</span>
+            </div>
+            <div class="company-item" data-index="31">
+                <span class="company-rank">32</span>
+                <span class="company-name">Procter & Gamble</span>
+            </div>
+            <div class="company-item" data-index="32">
+                <span class="company-rank">33</span>
+                <span class="company-name">LVMH</span>
+            </div>
+            <div class="company-item" data-index="33">
+                <span class="company-rank">34</span>
+                <span class="company-name">ICBC</span>
+            </div>
+            <div class="company-item" data-index="34">
+                <span class="company-rank">35</span>
+                <span class="company-name">UnitedHealth</span>
+            </div>
+            <div class="company-item" data-index="35">
+                <span class="company-rank">36</span>
+                <span class="company-name">SAP</span>
+            </div>
+            <div class="company-item" data-index="36">
+                <span class="company-rank">37</span>
+                <span class="company-name">General Electric</span>
+            </div>
+            <div class="company-item" data-index="37">
+                <span class="company-rank">38</span>
+                <span class="company-name">Chevron</span>
+            </div>
+            <div class="company-item" data-index="38">
+                <span class="company-rank">39</span>
+                <span class="company-name">Prosus</span>
+            </div>
+            <div class="company-item" data-index="39">
+                <span class="company-rank">40</span>
+                <span class="company-name">Coca-Cola</span>
+            </div>
+            <div class="company-item" data-index="40">
+                <span class="company-rank">41</span>
+                <span class="company-name">Roche</span>
+            </div>
+            <div class="company-item" data-index="41">
+                <span class="company-rank">42</span>
+                <span class="company-name">Cisco</span>
+            </div>
+            <div class="company-item" data-index="42">
+                <span class="company-rank">43</span>
+                <span class="company-name">Nestlé</span>
+            </div>
+            <div class="company-item" data-index="43">
+                <span class="company-rank">44</span>
+                <span class="company-name">Hermès</span>
+            </div>
+            <div class="company-item" data-index="44">
+                <span class="company-rank">45</span>
+                <span class="company-name">Wells Fargo</span>
+            </div>
+            <div class="company-item" data-index="45">
+                <span class="company-rank">46</span>
+                <span class="company-name">IBM</span>
+            </div>
+            <div class="company-item" data-index="46">
+                <span class="company-rank">47</span>
+                <span class="company-name">China Construction Bank</span>
+            </div>
+            <div class="company-item" data-index="47">
+                <span class="company-rank">48</span>
+                <span class="company-name">Toyota</span>
+            </div>
+            <div class="company-item" data-index="48">
+                <span class="company-rank">49</span>
+                <span class="company-name">AstraZeneca</span>
+            </div>
+            <div class="company-item" data-index="49">
+                <span class="company-rank">50</span>
+                <span class="company-name">T-Mobile US</span>
+            </div>
+            <div class="company-item" data-index="50">
+                <span class="company-rank">51</span>
+                <span class="company-name">Morgan Stanley</span>
+            </div>
+            <div class="company-item" data-index="51">
+                <span class="company-rank">52</span>
+                <span class="company-name">Kweichow Moutai</span>
+            </div>
+            <div class="company-item" data-index="52">
+                <span class="company-rank">53</span>
+                <span class="company-name">Novartis</span>
+            </div>
+            <div class="company-item" data-index="53">
+                <span class="company-rank">54</span>
+                <span class="company-name">Caterpillar</span>
+            </div>
+            <div class="company-item" data-index="54">
+                <span class="company-rank">55</span>
+                <span class="company-name">Philip Morris International</span>
+            </div>
+            <div class="company-item" data-index="55">
+                <span class="company-rank">56</span>
+                <span class="company-name">L'Oréal</span>
+            </div>
+            <div class="company-item" data-index="56">
+                <span class="company-rank">57</span>
+                <span class="company-name">Novo Nordisk</span>
+            </div>
+            <div class="company-item" data-index="57">
+                <span class="company-rank">58</span>
+                <span class="company-name">Salesforce</span>
+            </div>
+            <div class="company-item" data-index="58">
+                <span class="company-rank">59</span>
+                <span class="company-name">China Mobile</span>
+            </div>
+            <div class="company-item" data-index="59">
+                <span class="company-rank">60</span>
+                <span class="company-name">American Express</span>
+            </div>
+            <div class="company-item" data-index="60">
+                <span class="company-rank">61</span>
+                <span class="company-name">International Holding Company</span>
+            </div>
+            <div class="company-item" data-index="61">
+                <span class="company-rank">62</span>
+                <span class="company-name">SoftBank</span>
+            </div>
+            <div class="company-item" data-index="62">
+                <span class="company-rank">63</span>
+                <span class="company-name">SK Hynix</span>
+            </div>
+            <div class="company-item" data-index="63">
+                <span class="company-rank">64</span>
+                <span class="company-name">Goldman Sachs</span>
+            </div>
+            <div class="company-item" data-index="64">
+                <span class="company-rank">65</span>
+                <span class="company-name">CATL</span>
+            </div>
+            <div class="company-item" data-index="65">
+                <span class="company-rank">66</span>
+                <span class="company-name">Micron Technology</span>
+            </div>
+            <div class="company-item" data-index="66">
+                <span class="company-rank">67</span>
+                <span class="company-name">HSBC</span>
+            </div>
+            <div class="company-item" data-index="67">
+                <span class="company-rank">68</span>
+                <span class="company-name">Reliance Industries</span>
+            </div>
+            <div class="company-item" data-index="68">
+                <span class="company-rank">69</span>
+                <span class="company-name">Bank of China</span>
+            </div>
+            <div class="company-item" data-index="69">
+                <span class="company-rank">70</span>
+                <span class="company-name">Abbott Laboratories</span>
+            </div>
+            <div class="company-item" data-index="70">
+                <span class="company-rank">71</span>
+                <span class="company-name">Siemens</span>
+            </div>
+            <div class="company-item" data-index="71">
+                <span class="company-rank">72</span>
+                <span class="company-name">McDonald</span>
+            </div>
+            <div class="company-item" data-index="72">
+                <span class="company-rank">73</span>
+                <span class="company-name">Merck</span>
+            </div>
+            <div class="company-item" data-index="73">
+                <span class="company-rank">74</span>
+                <span class="company-name">RTX</span>
+            </div>
+            <div class="company-item" data-index="74">
+                <span class="company-rank">75</span>
+                <span class="company-name">Shopify</span>
+            </div>
+            <div class="company-item" data-index="75">
+                <span class="company-rank">76</span>
+                <span class="company-name">Linde</span>
+            </div>
+            <div class="company-item" data-index="76">
+                <span class="company-rank">77</span>
+                <span class="company-name">PetroChina</span>
+            </div>
+            <div class="company-item" data-index="77">
+                <span class="company-rank">78</span>
+                <span class="company-name">Pepsico</span>
+            </div>
+            <div class="company-item" data-index="78">
+                <span class="company-rank">79</span>
+                <span class="company-name">Shell</span>
+            </div>
+            <div class="company-item" data-index="79">
+                <span class="company-rank">80</span>
+                <span class="company-name">Royal Bank Of Canada</span>
+            </div>
+            <div class="company-item" data-index="80">
+                <span class="company-rank">81</span>
+                <span class="company-name">Thermo Fisher Scientific</span>
+            </div>
+            <div class="company-item" data-index="81">
+                <span class="company-rank">82</span>
+                <span class="company-name">Walt Disney</span>
+            </div>
+            <div class="company-item" data-index="82">
+                <span class="company-rank">83</span>
+                <span class="company-name">Blackstone Group</span>
+            </div>
+            <div class="company-item" data-index="83">
+                <span class="company-rank">84</span>
+                <span class="company-name">Uber</span>
+            </div>
+            <div class="company-item" data-index="84">
+                <span class="company-rank">85</span>
+                <span class="company-name">Airbus</span>
+            </div>
+            <div class="company-item" data-index="85">
+                <span class="company-rank">86</span>
+                <span class="company-name">AppLovin</span>
+            </div>
+            <div class="company-item" data-index="86">
+                <span class="company-rank">87</span>
+                <span class="company-name">ServiceNow</span>
+            </div>
+            <div class="company-item" data-index="87">
+                <span class="company-rank">88</span>
+                <span class="company-name">Commonwealth Bank</span>
+            </div>
+            <div class="company-item" data-index="88">
+                <span class="company-rank">89</span>
+                <span class="company-name">HDFC Bank</span>
+            </div>
+            <div class="company-item" data-index="89">
+                <span class="company-rank">90</span>
+                <span class="company-name">PDD Holdings (Pinduoduo)</span>
+            </div>
+            <div class="company-item" data-index="90">
+                <span class="company-rank">91</span>
+                <span class="company-name">AT&T</span>
+            </div>
+            <div class="company-item" data-index="91">
+                <span class="company-rank">92</span>
+                <span class="company-name">Intuit</span>
+            </div>
+            <div class="company-item" data-index="92">
+                <span class="company-rank">93</span>
+                <span class="company-name">Arista Networks</span>
+            </div>
+            <div class="company-item" data-index="93">
+                <span class="company-rank">94</span>
+                <span class="company-name">Applied Materials</span>
+            </div>
+            <div class="company-item" data-index="94">
+                <span class="company-rank">95</span>
+                <span class="company-name">Arm Holdings</span>
+            </div>
+            <div class="company-item" data-index="95">
+                <span class="company-rank">96</span>
+                <span class="company-name">Lam Research</span>
+            </div>
+            <div class="company-item" data-index="96">
+                <span class="company-rank">97</span>
+                <span class="company-name">Intel</span>
+            </div>
+            <div class="company-item" data-index="97">
+                <span class="company-rank">98</span>
+                <span class="company-name">QUALCOMM</span>
+            </div>
+            <div class="company-item" data-index="98">
+                <span class="company-rank">99</span>
+                <span class="company-name">BlackRock</span>
+            </div>
+            <div class="company-item" data-index="99">
+                <span class="company-rank">100</span>
+                <span class="company-name">Citigroup</span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Get all words and companies
+        const words = document.querySelectorAll('.word-highlight');
+        const companies = document.querySelectorAll('.company-item');
+        
+        // Click on word -> scroll to company
+        words.forEach(word => {
+            word.addEventListener('click', function() {
+                const index = this.getAttribute('data-index');
+                const company = document.querySelector(`.company-item[data-index="${index}"]`);
+                
+                // Remove previous highlights
+                document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+                
+                // Highlight the company
+                company.classList.add('highlighted');
+                
+                // Scroll to company with offset
+                const yOffset = -100;
+                const y = company.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                window.scrollTo({top: y, behavior: 'smooth'});
+            });
+        });
+        
+        // Click on company -> scroll to word
+        companies.forEach(company => {
+            company.addEventListener('click', function() {
+                const index = this.getAttribute('data-index');
+                const word = document.querySelector(`.word-highlight[data-index="${index}"]`);
+                
+                // Remove previous highlights
+                document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+                
+                // Highlight the word
+                word.classList.add('highlighted');
+                
+                // Scroll to word with offset
+                const yOffset = -100;
+                const y = word.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                window.scrollTo({top: y, behavior: 'smooth'});
+            });
+        });
+    </script>
+</body>
+</html>
